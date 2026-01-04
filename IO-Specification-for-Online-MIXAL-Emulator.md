@@ -150,10 +150,4 @@ Example:
 If `length` is specified, even when it is 1, the value under `"values"` in the output will be an array. If `length` is not specified, the key in the output will be `"value"` and will contain a single value.
 
 
-#### Line Printer
-
-The line printer automatically splits strings every 80 characters.
-
-
-
 
