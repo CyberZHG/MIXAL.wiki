@@ -146,3 +146,12 @@
 | J6NN | jump 6 nonnegative | 46 | 3 | rJ ← PC + 1 <br/> PC ← M |
 | J6NZ | jump 6 nonzero | 46 | 4 | rJ ← PC + 1 <br/> PC ← M |
 | J6NP | jump 6 nonpositive | 46 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| SLA | shift left A | 6 | 0 | Shift M bytes |
+| SRA | shift right A | 6 | 1 | Shift M bytes |
+| SLAX | shift left AX | 6 | 2 | Shift M bytes |
+| SRAX | shift right AX | 6 | 3 | Shift M bytes |
+| SLC | shift left AX circularly | 6 | 4 | Shift M bytes |
+| SRC | shift right AX circularly | 6 | 5 | Shift M bytes |
+| MOVE | move | 7 | number | Move F words from M to rI1 <br/> rI1 ← rI1 + F |
+| NOP | no operation | 0 | | |
+| HLT | halt | 5 | 2 | |
