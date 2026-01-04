@@ -11,8 +11,10 @@
 
 ## Operators
 
+* r: register
 * M: address of instruction after indexing
 * V = M(F): contents of F field of location M
+* CI: comparison indicator, its value could be `LESS`, `EQUAL`, or `GREATER`
 
 | Operator | Brief | C | F | Description |
 |:-:|:-:|:-:|:-:|:-:|
@@ -78,3 +80,69 @@
 | DEC4 | decrease 4 | 52 | 1 | rI4 ← rI4 - M |
 | DEC5 | decrease 5 | 53 | 1 | rI5 ← rI5 - M |
 | DEC6 | decrease 6 | 54 | 1 | rI6 ← rI6 - M |
+| CMPA | compare A | 56 | field | CI ← rA(F):V |
+| CMPX | compare X | 63 | field | CI ← rX(F):V |
+| CMP1 | compare 1 | 57 | field | CI ← rI1(F):V |
+| CMP2 | compare 2 | 58 | field | CI ← rI2(F):V |
+| CMP3 | compare 3 | 59 | field | CI ← rI3(F):V |
+| CMP4 | compare 4 | 60 | field | CI ← rI4(F):V |
+| CMP5 | compare 5 | 61 | field | CI ← rI5(F):V |
+| CMP6 | compare 6 | 62 | field | CI ← rI6(F):V |
+| JMP | jump | 39 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| JSJ | jump, save J | 39 | 1 | PC ← M |
+| JOV | jump on overflow | 39 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| JNOV | jump on no overflow | 39 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| JL | jump on less | 39 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| JE | jump on equal | 39 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| JG | jump on greater | 39 | 6 | rJ ← PC + 1 <br/> PC ← M |
+| JGE | jump on greater-or-equal | 39 | 7 | rJ ← PC + 1 <br/> PC ← M |
+| JNE | jump on unequal | 39 | 8 | rJ ← PC + 1 <br/> PC ← M |
+| JLE | jump on less-or-equal | 39 | 9 | rJ ← PC + 1 <br/> PC ← M |
+| JAN | jump A negative | 40 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| JAZ | jump A zero | 40 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| JAP | jump A positive | 40 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| JANN | jump A nonnegative | 40 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| JANZ | jump A nonzero | 40 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| JANP | jump A nonpositive | 40 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| JXN | jump X negative | 47 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| JXZ | jump X zero | 47 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| JXP | jump X positive | 47 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| JXNN | jump X nonnegative | 47 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| JXNZ | jump X nonzero | 47 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| JXNP | jump X nonpositive | 47 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| J1N | jump 1 negative | 41 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| J1Z | jump 1 zero | 41 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| J1P | jump 1 positive | 41 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| J1NN | jump 1 nonnegative | 41 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| J1NZ | jump 1 nonzero | 41 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| J1NP | jump 1 nonpositive | 41 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| J2N | jump 2 negative | 42 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| J2Z | jump 2 zero | 42 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| J2P | jump 2 positive | 42 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| J2NN | jump 2 nonnegative | 42 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| J2NZ | jump 2 nonzero | 42 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| J2NP | jump 2 nonpositive | 42 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| J3N | jump 3 negative | 43 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| J3Z | jump 3 zero | 43 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| J3P | jump 3 positive | 43 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| J3NN | jump 3 nonnegative | 43 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| J3NZ | jump 3 nonzero | 43 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| J3NP | jump 3 nonpositive | 43 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| J4N | jump 4 negative | 44 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| J4Z | jump 4 zero | 44 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| J4P | jump 4 positive | 44 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| J4NN | jump 4 nonnegative | 44 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| J4NZ | jump 4 nonzero | 44 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| J4NP | jump 4 nonpositive | 44 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| J5N | jump 5 negative | 45 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| J5Z | jump 5 zero | 45 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| J5P | jump 5 positive | 45 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| J5NN | jump 5 nonnegative | 45 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| J5NZ | jump 5 nonzero | 45 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| J5NP | jump 5 nonpositive | 45 | 5 | rJ ← PC + 1 <br/> PC ← M |
+| J6N | jump 6 negative | 46 | 0 | rJ ← PC + 1 <br/> PC ← M |
+| J6Z | jump 6 zero | 46 | 1 | rJ ← PC + 1 <br/> PC ← M |
+| J6P | jump 6 positive | 46 | 2 | rJ ← PC + 1 <br/> PC ← M |
+| J6NN | jump 6 nonnegative | 46 | 3 | rJ ← PC + 1 <br/> PC ← M |
+| J6NZ | jump 6 nonzero | 46 | 4 | rJ ← PC + 1 <br/> PC ← M |
+| J6NP | jump 6 nonpositive | 46 | 5 | rJ ← PC + 1 <br/> PC ← M |
