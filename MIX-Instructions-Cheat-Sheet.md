@@ -155,3 +155,22 @@
 | MOVE | move | 7 | number | Move F words from M to rI1 <br/> rI1 ← rI1 + F |
 | NOP | no operation | 0 | | |
 | HLT | halt | 5 | 2 | |
+| IN | input | 36 | unit | Input block size words to M |
+| OUT | output | 37 | unit | Output block size words from M |
+| IOC | input-output control | 35 | unit | |
+| JRED | jump read | 38 | unit | rJ ← PC + 1 <br/> PC ← M |
+| JBUS | jump busy | 34 | unit | rJ ← PC + 1 <br/> PC ← M |
+| NUM | convert to numeric | 5 | 0 | rA numeric code ← rAX character code |
+| CHAR | convert to characters | 5 | 0 | rAX character code ← rA numeric code |
+
+## IO Devices
+
+| Unit number | Peripheral device | Block size | IOC |
+|:-:|:-:|:-:|:--|
+| t | Tape unit number t | 100 words | M = 0: the tape is rewound <br/> M < 0: skipped backward −M blocks, or to the beginning of the tape <br/> M > 0: the tape is skipped forward|
+| d | Disk or drum unit number d | 100 words | M should be 0 <br/> position the deviceaccording to rX
+| 16 | Card reader | 16 words | |
+| 17 | Card punch | 16 words | |
+| 18 | Line printer | 24 words | M should be 0 <br/> skips the printer to the top of the following page |
+| 19 | Typewritter terminal | 14 words | |
+| 20 | Paper tape | 14 words | rewinds the tape |
