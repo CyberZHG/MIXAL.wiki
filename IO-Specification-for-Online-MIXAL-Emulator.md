@@ -18,6 +18,10 @@ Example: `"ABCDEEDCBA"`
 
 MIXAL character set: ` ABCDEFGHI´JKLMNOPQR˚STUVWXYZ˝0123456789.,()+-*/=$<>@;:‚`
 
+You can also write the text using an array of strings; the program will concatenate these strings.
+
+Example: `["ABCDE", "EDCBA"]`
+
 ### `bytes`
 
 Only two input methods for bytes are supported: setting the values of the five bytes in a word individually, or combining two bytes of an address when setting while setting the other three bytes separately.
@@ -40,12 +44,76 @@ Examples:
 
 #### Register `J` and `I1`–`I6`
 
-**Translation:**
-
 Registers `J` and `I1`–`I6` consist of a sign and two bytes, and can only be assigned using the `int` format. Note that if the absolute value exceeds 2¹², the behavior is undefined.
 
 Examples:
 * `{"J": 42}`
 * `{"I1": -42}`
+
+### Memory
+
+Set the values of a region of memory by specifying an offset and a set of data. In the example below, the words in the range `[2000, 2003)` will be set to the corresponding values in the `values` array.
+
+```json
+{
+  "memory": {
+    "offset": 2000,
+    "values": [1, -2, 3]
+  }
+}
+```
+
+If multiple regions need to be initialized, you can use an array containing the previously defined structures:
+
+```json
+{
+  "memory": [
+    {
+      "offset": 2000,
+      "values": "ABCDE FGHI",
+    },
+    {
+      "offset": 3000,
+      "values": [["+", 1, 2, 3, 4, 5], ["-", 2000, 3, 4, 5]]
+    }
+  ]
+}
+```
+
+### IO Devices
+
+The corresponding I/O devices can be accessed using the following keys, and their initial values are set in the same way as memory:
+
+* `device-0`, `magnetic-tape-0`
+* `device-1`, `magnetic-tape-1`
+* `device-2`, `magnetic-tape-2`
+* `device-3`, `magnetic-tape-3`
+* `device-4`, `magnetic-tape-4`
+* `device-5`, `magnetic-tape-5`
+* `device-6`, `magnetic-tape-6`
+* `device-7`, `magnetic-tape-7`
+* `device-8`, `disk-8`, `drum-8`
+* `device-9`, `disk-9`, `drum-9`
+* `device-10`, `disk-10`, `drum-10`
+* `device-11`, `disk-11`, `drum-11`
+* `device-12`, `disk-12`, `drum-12`
+* `device-13`, `disk-13`, `drum-13`
+* `device-14`, `disk-14`, `drum-14`
+* `device-15`, `disk-15`, `drum-15`
+* `device-16`, `card-reader`
+* `device-17`, `card-punch`
+* `device-18`, `line-printer`
+* `device-19`, `typewritter`
+* `device-20`, `paper-tape`
+
+Example:
+```json
+{
+  "card-reader": {
+    "offset": 0,
+    "values": "ABCDEFGHIJ"
+  }
+}
+```
 
 ## Outputs
