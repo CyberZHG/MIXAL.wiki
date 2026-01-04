@@ -11,6 +11,9 @@
 
 ## Operators
 
+* M: address of instruction after indexing
+* V = M(F): contents of F field of location M
+
 | Operator | Brief | C | F | Description |
 |:-:|:-:|:-:|:-:|:-:|
 | LDA | load A | 8 | field | rA ← V |
@@ -39,3 +42,39 @@
 | ST6 | store 6 | 30 | field | M(F) ← rI6 |
 | STJ | store J | 32 | field | M(F) ← rJ |
 | STZ | store zero | 33 | field | M(F) ← 0 |
+| ADD | add | 1 | field | rA ← rA + V |
+| SUB | subtract | 2 | field | rA ← rA - V |
+| MUL | multiply | 3 | field | rA ← rA × V |
+| DIV | divide | 4 | field | rA ← rA / V <br> rX ← rA % V |
+| ENTA | enter A | 48 | 2 | rA ← M |
+| ENTX | enter X | 55 | 2 | rX ← M |
+| ENT1 | enter 1 | 49 | 2 | rI1 ← M |
+| ENT2 | enter 2 | 50 | 2 | rI2 ← M |
+| ENT3 | enter 3 | 51 | 2 | rI3 ← M |
+| ENT4 | enter 4 | 52 | 2 | rI4 ← M |
+| ENT5 | enter 5 | 53 | 2 | rI5 ← M |
+| ENT6 | enter 6 | 54 | 2 | rI6 ← M |
+| ENNA | enter negative A | 48 | 3 | rA ← -M |
+| ENTNX | enter negative X | 55 | 3 | rX ← -M |
+| ENTN1 | enter negative 1 | 49 | 3 | rI1 ← -M |
+| ENTN2 | enter negative 2 | 50 | 3 | rI2 ← -M |
+| ENTN3 | enter negative 3 | 51 | 3 | rI3 ← -M |
+| ENTN4 | enter negative 4 | 52 | 3 | rI4 ← -M |
+| ENTN5 | enter negative 5 | 53 | 3 | rI5 ← -M |
+| ENTN6 | enter negative 6 | 54 | 3 | rI6 ← -M |
+| INCA | increase A | 48 | 0 | rA ← rA + M |
+| INCX | increase X | 55 | 0 | rX ← rX + M |
+| INC1 | increase 1 | 49 | 0 | rI1 ← rI1 + M |
+| INC2 | increase 2 | 50 | 0 | rI2 ← rI2 + M |
+| INC3 | increase 3 | 51 | 0 | rI3 ← rI3 + M |
+| INC4 | increase 4 | 52 | 0 | rI4 ← rI4 + M |
+| INC5 | increase 5 | 53 | 0 | rI5 ← rI5 + M |
+| INC6 | increase 6 | 54 | 0 | rI6 ← rI6 + M |
+| DECA | decrease A | 48 | 1 | rA ← rA - M |
+| DECX | decrease X | 55 | 1 | rX ← rX - M |
+| DEC1 | decrease 1 | 49 | 1 | rI1 ← rI1 - M |
+| DEC2 | decrease 2 | 50 | 1 | rI2 ← rI2 - M |
+| DEC3 | decrease 3 | 51 | 1 | rI3 ← rI3 - M |
+| DEC4 | decrease 4 | 52 | 1 | rI4 ← rI4 - M |
+| DEC5 | decrease 5 | 53 | 1 | rI5 ← rI5 - M |
+| DEC6 | decrease 6 | 54 | 1 | rI6 ← rI6 - M |
