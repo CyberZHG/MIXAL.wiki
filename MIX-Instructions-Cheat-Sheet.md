@@ -161,7 +161,17 @@
 | JRED | jump read | 38 | unit | rJ ← PC + 1 <br/> PC ← M |
 | JBUS | jump busy | 34 | unit | rJ ← PC + 1 <br/> PC ← M |
 | NUM | convert to numeric | 5 | 0 | rA numeric code ← rAX character code |
-| CHAR | convert to characters | 5 | 0 | rAX character code ← rA numeric code |
+| CHAR | convert to characters | 5 | 1 | rAX character code ← rA numeric code |
+
+## Pseudo Instructions
+
+| Operator | Brief | Description |
+|:-:|:-:|:-:|
+| EQU | equivalent | define a symbol's value |
+| ORIG | origin | the memory address to place code |
+| CON | constant | directly copy values to memory |
+| ALF | alphabeta | store 5 characters to memory |
+| END | end | the end of the program |
 
 ## IO Devices
 
