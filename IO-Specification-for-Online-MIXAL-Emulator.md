@@ -117,3 +117,43 @@ Example:
 ```
 
 ## Outputs
+
+The content to be output should be placed under the value of the "outputs" key.
+
+### Registers
+
+The program outputs the values of all registers by default; no explicit specification is required.
+
+### Memory & IO Devices
+
+You need to specify the `offset`, `length`, and output `type`. If these attributes are not provided, the default value for `offset` is 0, for `length` is 1, and for `type` is `int` (except for the line printer and typewriter, whose default type is `text`).
+
+Example:
+```json
+{
+  "memory": {
+    "offset": 2000,
+    "values": [1, -2, 3]
+  },
+  "outputs": {
+    "memory": {
+      "offset": 2000,
+      "length": 3,
+      "type": "int"
+    }
+  }
+}
+```
+
+#### `length`
+
+If `length` is specified, even when it is 1, the value under `"values"` in the output will be an array. If `length` is not specified, the key in the output will be `"value"` and will contain a single value.
+
+
+#### Line Printer
+
+The line printer automatically splits strings every 80 characters.
+
+
+
+
